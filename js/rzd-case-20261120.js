@@ -16,4 +16,19 @@
   }
   addEventListener('hashchange', revealAnchor);
   revealAnchor();
+
+  if ('IntersectionObserver' in window) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!reducedMotion.matches) entry.target.play().catch(() => {});
+      }
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.case-showreel video').forEach((video) => {
+      observer.observe(video);
+    });
+  }
 })();

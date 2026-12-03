@@ -18,6 +18,10 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit;text-decoration:none}
 .case-media,.solution{width:min(833px,calc(100% - 40px));margin-inline:auto}
 .case-hero{margin-top:16px}
 .case-placeholder{height:522px;width:100%;background:var(--home-surface);border-radius:31px}
+.case-showreel{position:relative;overflow:hidden}
+.case-showreel--redemption{background:#ededeb}
+.case-showreel--levels{background:#eff0ec}
+.case-showreel video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .problem-layout{position:relative;margin-top:64px}
 .problem-copy{width:564px;max-width:100%}
 .case-labels{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
