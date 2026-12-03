@@ -17,18 +17,34 @@
   addEventListener('hashchange', revealAnchor);
   revealAnchor();
 
-  if ('IntersectionObserver' in window) {
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        if (!reducedMotion.matches) entry.target.play().catch(() => {});
-      }
-    }, { threshold: 0.5 });
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.case-showreel-toggle').forEach((toggle) => {
+    const video = toggle.querySelector('video');
+    let manualPlayback = null;
+    let visible = false;
+    const play = () => {
+      video.play().catch(() => {});
+    };
+    const update = () => {
+      if (visible && !document.hidden && (manualPlayback ?? !reducedMotion.matches)) play();
+      else video.pause();
+    };
 
-    document.querySelectorAll('.case-showreel video').forEach((video) => {
-      observer.observe(video);
+    toggle.addEventListener('click', () => {
+      manualPlayback = video.paused;
+      if (manualPlayback) play();
+      else video.pause();
     });
-  }
+    video.addEventListener('play', () => toggle.setAttribute('aria-pressed', 'true'));
+    video.addEventListener('pause', () => toggle.setAttribute('aria-pressed', 'false'));
+    reducedMotion.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.35;
+        update();
+      }, { threshold: 0.35 }).observe(toggle);
+    }
+  });
 })();
