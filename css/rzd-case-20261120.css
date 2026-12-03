@@ -16,9 +16,11 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit;text-decoration:none}
 .case-intro h1{font:400 32px/39px "Inter Tight",sans-serif;max-width:633px;margin-top:24px}
 .prototype-link{display:inline-block;margin-top:16px;font:400 16px/21px "Geist Mono",monospace;letter-spacing:-.48px;text-decoration:underline}
 .case-media,.solution{width:min(833px,calc(100% - 40px));margin-inline:auto}
+.solution--points,.solution--account{width:min(1040px,calc(100% - 40px))}
 .case-hero{margin-top:16px}
 .case-placeholder{height:522px;width:100%;background:var(--home-surface);border-radius:31px}
 .case-showreel{position:relative;overflow:hidden}
+.case-placeholder.case-showreel--redemption{height:auto;aspect-ratio:16/9}
 .case-showreel-toggle{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;background:none}
 .case-showreel--redemption .case-showreel-toggle{inset:3%}
 .case-showreel--levels .case-showreel-toggle{inset:8% 8% 0;align-items:flex-end}
@@ -81,6 +83,7 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit;text-decoration:none}
 .ice th{background:var(--home-tag);font-weight:500}.ice td:first-child{width:60%}.ice .num{text-align:center}.ice tr:last-child td{border-bottom:0}
 .solution--points{margin-top:91px}
 .solution-copy{padding-inline:47px}
+@media(min-width:1001px){:is(.solution--points,.solution--account) .solution-copy{padding-inline:max(47px,calc((100% - 740px)/2))}}
 .solution-copy h2{font:400 32px/42px "Geist Mono",monospace;letter-spacing:-.96px;color:var(--case-green)}
 .solution-copy p{max-width:586px;line-height:24px;margin-top:16px}
 .solution--points .solution-copy p{max-width:452px}
@@ -89,6 +92,7 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit;text-decoration:none}
 .solution+.solution{margin-top:48px}
 .solution--account>.solution-copy+.case-placeholder{margin-top:32px}
 .case-media-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.solution--account .case-media-pair>.case-placeholder{height:auto;aspect-ratio:409/522}
 .solution.solution--entries,.solution.solution--comparison{margin-top:64px}
 .case-placeholder--comparison{height:439px}
 .case-footer{display:flex;justify-content:space-between;align-items:center;margin-top:74px;padding-bottom:119px;letter-spacing:-.48px;line-height:24px}
@@ -118,6 +122,7 @@ html[data-theme=dark] .case-disclosure>summary{color:#bbb}
  .results-grid{display:flex;flex-direction:column;gap:12px}.results-column{display:contents}.result-card{width:100%}.result-card--yes{order:1}.result-card--partial{order:2}.result-card--none{order:3}
  .research-links .case-pill{font-size:14px}
  .solution--points{margin-top:64px}.solution-copy h2{font-size:25px;line-height:33px;letter-spacing:-.75px}
+ .solution--points,.solution--account{width:calc(100% - 28px)}
  .case-media-pair{grid-template-columns:1fr}.case-media-pair>.case-placeholder{aspect-ratio:409/522}
  .case-footer{gap:20px;font-size:14px;margin-top:48px;padding-bottom:72px}.case-footer>a:last-child{gap:4px}
  .case-placeholder{border-radius:20px}
