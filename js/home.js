@@ -21,8 +21,11 @@
   const carousel = track.closest('section');
   let dragging = null;
   let autoplay;
+  let resumeTimer;
+  let lastFrame;
+  let position;
+  let direction = 1;
   let visible = false;
-  let hovering = false;
   function advance(direction) {
     const maximum = track.scrollWidth - track.clientWidth;
     const origin = track.getBoundingClientRect().left;
@@ -32,17 +35,40 @@
       : positions.reverse().find(position => position < track.scrollLeft - 10) ?? maximum;
     track.scrollTo({left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
-  function stopAutoplay() { clearTimeout(autoplay); }
-  function startAutoplay() {
+  function stopAutoplay() {
+    cancelAnimationFrame(autoplay);
+    clearTimeout(resumeTimer);
+    lastFrame = undefined;
+  }
+  function scrollAutomatically(now) {
+    const maximum = track.scrollWidth - track.clientWidth;
+    const elapsed = lastFrame === undefined ? 0 : Math.min(50, now - lastFrame);
+    lastFrame = now;
+    position = Math.max(0, Math.min(maximum, position + direction * elapsed * .036));
+    track.scrollLeft = position;
+    if (position === maximum) direction = -1;
+    else if (position === 0) direction = 1;
+    autoplay = requestAnimationFrame(scrollAutomatically);
+  }
+  function startAutoplay(delay = 0) {
     stopAutoplay();
-    if (!visible || hovering || dragging || document.hidden || reducedMotion.matches || carousel.querySelector(':focus-visible')) return;
-    autoplay = setTimeout(() => { advance(1); startAutoplay(); }, 4000);
+    if (!visible || carousel.matches(':hover') || dragging || document.hidden ||
+        reducedMotion.matches || carousel.querySelector(':focus-visible') ||
+        track.scrollWidth <= track.clientWidth) return;
+    resumeTimer = setTimeout(() => {
+      position = track.scrollLeft;
+      autoplay = requestAnimationFrame(scrollAutomatically);
+    }, delay);
+  }
+  function navigate(direction) {
+    advance(direction);
+    startAutoplay(1200);
   }
   document.querySelectorAll('[data-direction]').forEach(button => {
-    button.addEventListener('click', () => { advance(Number(button.dataset.direction)); startAutoplay(); });
+    button.addEventListener('click', () => navigate(Number(button.dataset.direction)));
   });
-  carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; stopAutoplay(); } });
-  carousel.addEventListener('pointerleave', () => { hovering = false; startAutoplay(); });
+  carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') stopAutoplay(); });
+  carousel.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') startAutoplay(); });
   carousel.addEventListener('focusin', stopAutoplay);
   carousel.addEventListener('focusout', () => setTimeout(startAutoplay, 0));
   track.addEventListener('pointerdown', event => {
@@ -55,19 +81,20 @@
   track.addEventListener('pointermove', event => {
     if (dragging) track.scrollLeft = dragging.scroll + dragging.x - event.clientX;
   });
-  function endDrag() { dragging = null; track.classList.remove('is-dragging'); startAutoplay(); }
+  function endDrag() { dragging = null; track.classList.remove('is-dragging'); startAutoplay(1200); }
   track.addEventListener('pointerup', endDrag);
   track.addEventListener('pointercancel', endDrag);
   track.addEventListener('lostpointercapture', endDrag);
   track.addEventListener('dragstart', event => event.preventDefault());
-  track.addEventListener('wheel', () => { stopAutoplay(); autoplay = setTimeout(startAutoplay, 4000); }, {passive: true});
+  track.addEventListener('wheel', () => startAutoplay(1200), {passive: true});
   track.tabIndex = 0;
   track.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); advance(event.key === 'ArrowRight' ? 1 : -1); }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); navigate(event.key === 'ArrowRight' ? 1 : -1); }
   });
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; startAutoplay(); }, {threshold: .2}).observe(track);
-  document.addEventListener('visibilitychange', startAutoplay);
-  reducedMotion.addEventListener('change', startAutoplay);
+  window.addEventListener('resize', () => startAutoplay());
+  document.addEventListener('visibilitychange', () => startAutoplay());
+  reducedMotion.addEventListener('change', () => startAutoplay());
   const themeButton = document.getElementById('theme-toggle');
   themeButton.addEventListener('click', () => {
     const dark = document.documentElement.dataset.theme !== 'dark';
