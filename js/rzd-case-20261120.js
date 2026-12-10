@@ -19,20 +19,53 @@
 
   const lightbox = document.querySelector('.case-lightbox');
   const enlargedImage = lightbox.querySelector('img');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionPreview = document.querySelector('.account-screen--motion');
+  const bonusScroll = motionPreview.querySelector('video');
+  let previewVisible = false;
+  function updateBonusPlayback() {
+    const visible = lightbox.open ? lightbox.contains(bonusScroll) : previewVisible;
+    if (visible && !document.hidden && !reducedMotion.matches) bonusScroll.play().catch(() => {});
+    else bonusScroll.pause();
+  }
+  new IntersectionObserver(([entry]) => {
+    previewVisible = entry.intersectionRatio >= 0.35;
+    if (!lightbox.open) updateBonusPlayback();
+  }, { threshold: 0.35 }).observe(motionPreview);
+  reducedMotion.addEventListener('change', updateBonusPlayback);
+  document.addEventListener('visibilitychange', updateBonusPlayback);
+
   document.querySelectorAll('.image-preview').forEach((preview) => {
     preview.addEventListener('click', () => {
-      const image = preview.querySelector('img');
-      enlargedImage.src = preview.dataset.previewSrc || image.currentSrc;
-      enlargedImage.alt = image.alt;
+      const showingVideo = preview === motionPreview;
+      enlargedImage.hidden = showingVideo;
+      if (showingVideo) {
+        lightbox.append(bonusScroll);
+        bonusScroll.controls = true;
+      } else {
+        const image = preview.querySelector('img');
+        enlargedImage.src = preview.dataset.previewSrc || image.currentSrc;
+        enlargedImage.alt = image.alt;
+      }
+      lightbox.setAttribute('aria-label', showingVideo ? 'Видео раздела РЖД Бонус' : 'Увеличенное изображение');
       lightbox.showModal();
+      updateBonusPlayback();
     });
   });
-  lightbox.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (event) => {
+    if (event.target !== bonusScroll) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => {
+    if (lightbox.contains(bonusScroll)) {
+      bonusScroll.controls = false;
+      motionPreview.append(bonusScroll);
+    }
+    updateBonusPlayback();
+  });
 
   const ticketLoop = document.querySelector('.case-showreel--ticket video');
   ticketLoop.defaultPlaybackRate = ticketLoop.playbackRate = 1.1;
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.case-showreel-toggle').forEach((toggle) => {
     const video = toggle.querySelector('video');
     let manualPlayback = null;
