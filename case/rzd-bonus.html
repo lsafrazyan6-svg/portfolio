@@ -6,7 +6,7 @@
   <title>Как я увеличила вовлечение в пользование программой лояльности РЖД Бонус — Сафразян Лидия</title>
   <meta name="description" content="Редизайн программы лояльности РЖД Бонус: исследование, гипотезы и решения.">
   <link rel="stylesheet" href="../css/home-fonts.css">
-  <link rel="stylesheet" href="../css/rzd-case-20261120.css?v=20261203-desktop-inset">
+  <link rel="stylesheet" href="../css/rzd-case-20261120.css?v=20261210-image-view">
   <link rel="stylesheet" href="../css/home-controls.css?v=20261120-padding">
 </head>
 <body class="rzd-case">
@@ -76,7 +76,8 @@
     </section>
     <section class="solution solution--account" id="account">
       <div class="solution-copy"><h2>/Новый личный кабинет</h2><p>На тестах пользователи успешно разъяснили условия программы лояльности и воспользовались всем функционалом</p></div>
-      <div class="case-placeholder " data-figma-node="195:2275" aria-hidden="true"></div>
+      <button type="button" class="case-placeholder account-screen image-preview" aria-haspopup="dialog" data-figma-node="195:2275"><img src="../assets/rzd-showreels/desktop-account.png" loading="lazy" alt="Личный кабинет РЖД на компьютере"></button>
+      <button type="button" class="case-placeholder account-screen image-preview" aria-haspopup="dialog"><img src="../assets/rzd-showreels/desktop-bonus.png" loading="lazy" alt="Раздел РЖД Бонус в личном кабинете"></button>
       <div class="case-media-pair">
         <div class="case-placeholder case-showreel case-showreel--levels" data-figma-node="195:2329">
           <button class="case-showreel-toggle" type="button" aria-pressed="false" aria-label="Воспроизведение: уровни программы лояльности">
@@ -88,8 +89,15 @@
     </section>
     <section class="solution solution--visual" id="visual">
       <div class="solution-copy"><h2>Обновленный визуал</h2><p>Пользователи отмечали удобство и приятные впечатления от изучения сайта</p></div>
-      <div class="case-placeholder " data-figma-node="195:2331" aria-hidden="true"></div>
-      <div class="case-media-pair"><div class="case-placeholder " data-figma-node="195:2332" aria-hidden="true"></div><div class="case-placeholder " data-figma-node="195:2333" aria-hidden="true"></div></div>
+      <div class="case-placeholder case-showreel case-showreel--ticket" data-figma-node="195:2331">
+        <button class="case-showreel-toggle" type="button" aria-pressed="false" aria-label="Воспроизведение анимации мобильной и десктопной карточек поезда">
+          <video src="../assets/rzd-showreels/ticket-loop.mp4" poster="../assets/rzd-showreels/ticket-loop.jpg" aria-hidden="true" muted loop playsinline preload="none"></video>
+        </button>
+      </div>
+      <div class="case-media-pair">
+        <button type="button" class="case-placeholder visual-composition image-preview visual-composition--element" aria-haspopup="dialog" data-figma-node="195:2332"><img src="../assets/rzd-showreels/visual-left.png?v=2" loading="lazy" alt="Карточка билета на поезд"></button>
+        <button type="button" class="case-placeholder visual-composition image-preview" aria-haspopup="dialog" data-figma-node="195:2333" data-preview-src="../assets/rzd-showreels/visual-right-screen.png"><img src="../assets/rzd-showreels/visual-right.png" loading="lazy" alt="Мобильная главная РЖД с поиском билетов и входом в РЖД Бонус"></button>
+      </div>
     </section>
     <section class="solution solution--entries" id="entry-points">
       <div class="solution-copy"><h2>Новые точки входа</h2><p>Пользователи отмечали удобство и приятные впечатления от изучения сайта</p></div>
@@ -101,7 +109,13 @@
       <div class="case-placeholder case-placeholder--comparison" data-figma-node="195:2504" aria-hidden="true"></div>
     </section>
   </main>
+  <dialog class="case-lightbox" aria-label="Увеличенное изображение">
+    <button type="button" class="case-lightbox-close" aria-label="Закрыть изображение" autofocus>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+    <img alt="">
+  </dialog>
   <footer class="case-footer case-copy"><a href="../index.html">На главную</a><a href="alfa-bank.html">К следующему кейсу <img class="case-icon next-arrow" src="../assets/rzd-20261120/imgArrowUpCircle.svg" width="24" height="24" alt="" aria-hidden="true"></a></footer>
-  <script src="../js/rzd-case-20261120.js?v=20261203-showreel-spacing"></script>
+  <script src="../js/rzd-case-20261120.js?v=20261210-image-view"></script>
 </body>
 </html>

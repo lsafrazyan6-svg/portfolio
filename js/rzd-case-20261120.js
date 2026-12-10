@@ -17,6 +17,21 @@
   addEventListener('hashchange', revealAnchor);
   revealAnchor();
 
+  const lightbox = document.querySelector('.case-lightbox');
+  const enlargedImage = lightbox.querySelector('img');
+  document.querySelectorAll('.image-preview').forEach((preview) => {
+    preview.addEventListener('click', () => {
+      const image = preview.querySelector('img');
+      enlargedImage.src = preview.dataset.previewSrc || image.currentSrc;
+      enlargedImage.alt = image.alt;
+      lightbox.showModal();
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.close());
+
+  const ticketLoop = document.querySelector('.case-showreel--ticket video');
+  ticketLoop.defaultPlaybackRate = ticketLoop.playbackRate = 1.1;
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.case-showreel-toggle').forEach((toggle) => {
     const video = toggle.querySelector('video');
